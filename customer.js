@@ -27,20 +27,7 @@ const customerSchema = new Schema({
 const Order = mongoose.model("Order",orderSchema);
 const Customer = mongoose.model("Customer", customerSchema);
 
-const addCustomer = async () => {
-    let cust1 = new Customer({
-        name: "Bhavy Batra",
-    });
 
-    let order1 = await Order.findOne({item: "chips"});
-    let order2 = await Order.findOne({item: "chocolate"});
-
-    cust1.orders.push(order1);
-    cust1.orders.push(order2);
-
-    let result = await cust1.save();
-    console.log(result);
-}
 
 // const addOrders = async () => {
 //     let res = await Order.insertMany([
@@ -52,4 +39,30 @@ const addCustomer = async () => {
 // };
 
 // addOrders();
-addCustomer();
+
+
+// const addCustomer = async () => {
+//     let cust1 = new Customer({
+//         name: "Bhavy Batra",
+//     });
+
+//     let order1 = await Order.findOne({item: "chips"});
+//     let order2 = await Order.findOne({item: "chocolate"});
+
+//     cust1.orders.push(order1);
+//     cust1.orders.push(order2);
+
+//     let result = await cust1.save();
+//     console.log(result);
+// }
+
+// addCustomer();
+
+
+
+const findCustomer = async () =>{
+    let result = await Customer.find({}).populate("orders");
+    console.log(result[0]);
+};
+
+findCustomer();
